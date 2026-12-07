@@ -6,7 +6,6 @@ ONE_DAY_IN_MILLISECONDS = 86400000
 class BankingSystemImpl(BankingSystem):
 
     def __init__(self):
-        # TODO: implement
         super().__init__()
         self.accounts = {}
         self.outgoing = {}
@@ -235,9 +234,6 @@ class BankingSystemImpl(BankingSystem):
         del self.outgoing[account_id_2]
         return True
     
-        
-
-
     def get_balance(self, timestamp: int, account_id: str, time_at: int) -> int | None:
         """
         Should return the total amount of money in the account
