@@ -83,3 +83,19 @@ class BankingSystemImpl(BankingSystem):
         if payment_id not in self.payments or account_id not in self.accounts or self.payments[payment_id]["account_id"] != account_id:
             return None
         return self.payments[payment_id]["status"]
+
+    def merge_accounts(self, timestamp: int, account_id_1: str, account_id_2: str) -> bool:
+                self.timestamp[timestamp] = ("transfer", f'{account_id_1}', f'{account_id_2}')
+                
+                if account_id_1 != account_id_2 and account_id_1 in self.accounts and account_id_2 in self.accounts:
+                    for payment in self.payments.values():
+                        if payment["account_id"] == account_id_2:
+                            payment["account_id"] = account_id_1
+                    self._process_cashbacks(timestamp)
+                    self.accounts[account_id_1] += self.accounts[account_id_2]
+                    self.outgoing[account_id_1] += self.outgoing[account_id_2]
+                    self.accounts.pop(account_id_2)
+                    self.outgoing.pop(account_id_2)
+                    return True
+                
+                return False
